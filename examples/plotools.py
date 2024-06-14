@@ -26,7 +26,7 @@ class DrawFunctions:
         self.X0, self.X1 = np.array(self.nodes).T.reshape(2, self.grid_size, self.grid_size)
 
     def draw_2D_controur(self, title, function=None, distribution=None, colorbar=cm.coolwarm):
-        fig = plt.figure(figsize=(7, 6))
+        fig = plt.figure(figsize=(5, 4))
         if distribution is not None:
             Zpdf = np.array(distribution.computePDF(self.nodes)).reshape(self.grid_size, self.grid_size)
             nb_isocurves = 9
