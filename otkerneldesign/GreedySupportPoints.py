@@ -8,7 +8,7 @@ Copyright (C) EDF 2022
 import numpy as np
 import openturns as ot
 import matplotlib.pyplot as plt
-from scipy.spatial import distance_matrix
+from scipy.spatial import cKDTree, distance_matrix
 
 
 class GreedySupportPoints:
@@ -34,7 +34,7 @@ class GreedySupportPoints:
     --------
     >>> import openturns as ot
     >>> import otkerneldesign as otkd
-    >>> distribution = ot.ComposedDistribution([ot.Normal(0.5, 0.1)] * 2)
+    >>> distribution = ot.JointDistribution([ot.Normal(0.5, 0.1)] * 2)
     >>> # Greedy support points design
     >>> sp = otkd.GreedySupportPoints(distribution=distribution)
     >>> sp_design = sp.select_design(20)
@@ -297,3 +297,72 @@ class GreedySupportPoints:
         ax.legend(loc="best")
         plt.close()
         return fig, plot_data
+
+    def draw_mmd_convergence(self, design_indices):
+        """
+        Draws the convergence of the MMD between a discrete measure and the target measure.
+
+        Parameters
+        ----------
+        design_indices : list of positive int
+                         List of the indices of the selected points
+                         in the Sample of candidate points
+
+        Returns
+        -------
+        fig : matplotlib.Figure
+                    MMD convergence of the design of experiments
+        
+        plot_data : data used to plot the figure
+        """
+        mmds = []
+        sizes = range(1, len(design_indices))
+        for i in sizes:
+            mmds.append(self.compute_mmd(design_indices[:i]))
+        fig, ax = plt.subplots(1, figsize=(9, 6))
+        plot_data, = ax.plot(sizes, mmds, label=self._method_label)
+        ax.set_title('MMD convergence')
+        ax.set_xlabel('design size ($n$)')
+        ax.set_ylabel('MMD')
+        ax.legend(loc='best')
+        plt.close()
+        return fig, plot_data
+
+    def get_indices(self, sample, tol=1e-10):
+        """
+        When provided a subsample of the candidate set, returns the indices of its points in the candidate set.
+
+        Points are matched up to a tolerance, so that a point slightly modified by a float conversion is still recognized.
+
+        Parameters
+        ----------
+        sample : 2-d list of float
+            A subsample of the candidate set.
+        tol : float, optional
+            Matching tolerance, relative to the largest range of the candidate set along a coordinate (default is 1e-10).
+
+        Returns
+        -------
+        indices : list of int
+            Indices of the points of the sample within the candidate set.
+
+        Raises
+        ------
+        ValueError
+            If the sample is not 2-d, if a point has no match in the candidate set,
+            or if a point matches several candidates (duplicates in the candidate set).
+        """
+        sample = np.array(sample)
+        if len(sample.shape) != 2:
+            raise ValueError("Not a sample: shape is {} instead of 2.".format(len(sample.shape)))
+        candidate_array = np.array(self._candidate_set)
+        span = np.ptp(candidate_array, axis=0).max() or 1.0
+        matches = cKDTree(candidate_array).query_ball_point(sample, r=tol * span)
+        indices = []
+        for sample_index, (pt, found) in enumerate(zip(sample, matches)):
+            if len(found) == 0:
+                raise ValueError("The point {}, with index {} in the sample, is not in the candidate set.".format(pt, sample_index))
+            if len(found) > 1:
+                raise ValueError("The point {}, with index {} in the sample, matches {} candidates: the candidate set contains duplicates.".format(pt, sample_index, len(found)))
+            indices.append(found[0])
+        return indices

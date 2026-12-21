@@ -62,7 +62,7 @@ plt.show()
 # Define the joint input random vector, here uniform 
 # since our goal is to build a good regression model 
 # on the entire domain.
-distribution = ot.ComposedDistribution([ot.Uniform(0, 1)] * 2)
+distribution = ot.JointDistribution([ot.Uniform(0, 1)] * 2)
 
 # %%
 # Build a learning set, for example by Latin Hypercube Sampling.

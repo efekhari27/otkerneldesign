@@ -12,7 +12,7 @@ class CheckBayesianQuadratureWeighting(unittest.TestCase):
     def test_BayesianQuadratureWeighting(self):
         size = 20
         dimension = 2
-        distribution = ot.ComposedDistribution([ot.Uniform(0.0, 1.0)] * dimension)
+        distribution = ot.JointDistribution([ot.Uniform(0.0, 1.0)] * dimension)
         ot.RandomGenerator_SetSeed(1234)
         sample = distribution.getSample(size)
 
