@@ -34,7 +34,7 @@ class GreedySupportPoints:
     --------
     >>> import openturns as ot
     >>> import otkerneldesign as otkd
-    >>> distribution = ot.ComposedDistribution([ot.Normal(0.5, 0.1)] * 2)
+    >>> distribution = ot.JointDistribution([ot.Normal(0.5, 0.1)] * 2)
     >>> # Greedy support points design
     >>> sp = otkd.GreedySupportPoints(distribution=distribution)
     >>> sp_design = sp.select_design(20)

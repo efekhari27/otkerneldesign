@@ -43,7 +43,7 @@ class KernelHerding:
     --------
     >>> import openturns as ot
     >>> import otkerneldesign as otkd
-    >>> distribution = ot.ComposedDistribution([ot.Normal(0.5, 0.1)] * 2)
+    >>> distribution = ot.JointDistribution([ot.Normal(0.5, 0.1)] * 2)
     >>> dimension = distribution.getDimension()
     >>> # Kernel definition
     >>> ker_list = [ot.MaternModel([0.1], [1.0], 2.5)] * dimension
@@ -153,7 +153,7 @@ class KernelHerding:
         elif distribution.getClassName() == "Uniform":
             if distribution == ot.Uniform(0.0, 1.0):
                 self._analytical = ["uniform"]
-        elif distribution.getClassName() == "ComposedDistribution":
+        elif distribution.getClassName() == "JointDistribution" and distribution.hasIndependentCopula():
             dist_list = distribution.getDistributionCollection()
             dist_strings = ["unknown"] * len(dist_list)
             is_legit = [False] * len(dist_list)

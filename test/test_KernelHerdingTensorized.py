@@ -12,7 +12,7 @@ class CheckKernelHerdingTensorized(unittest.TestCase):
     def test_KernelHerdingTensorized(self):
         size = 20
         dimension = 2
-        distribution = ot.ComposedDistribution([ot.Uniform(0.0, 1.0)] * dimension)
+        distribution = ot.JointDistribution([ot.Uniform(0.0, 1.0)] * dimension)
         ker_list = [ot.MaternModel([0.1], [1.0], 2.5)] * dimension
         kernel = ot.ProductCovarianceModel(ker_list)
 

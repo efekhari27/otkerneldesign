@@ -60,7 +60,7 @@ modes = [ot.Normal(0.3, 0.12), ot.Normal(0.7, 0.1)]
 weight = [0.4, 1.0]
 mixture = ot.Mixture(modes, weight)
 normal = ot.Normal(0.6, 0.15)
-distribution = ot.ComposedDistribution([mixture, normal])
+distribution = ot.JointDistribution([mixture, normal])
 
 # %%
 # Draw a contour plot of the PDF.

@@ -33,7 +33,7 @@ class BayesianQuadratureWeighting:
     -------
     >>> import openturns as ot
     >>> import otkerneldesign as otkd
-    >>> distribution = ot.ComposedDistribution([ot.Uniform(0.0, 1.0)] * 2)
+    >>> distribution = ot.JointDistribution([ot.Uniform(0.0, 1.0)] * 2)
     >>> mc_sample = distribution.getSample(20)
     >>> ker_list = [ot.MaternModel([0.1], [1.0], 2.5)] * 2
     >>> kernel = ot.ProductCovarianceModel(ker_list)
