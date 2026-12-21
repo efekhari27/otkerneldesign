@@ -13,7 +13,7 @@ class CheckBayesianQuadratureWeighting(unittest.TestCase):
         size = 20
         dimension = 2
         distribution = ot.JointDistribution([ot.Uniform(0.0, 1.0)] * dimension)
-        ot.RandomGenerator_SetSeed(1234)
+        ot.RandomGenerator.SetSeed(1234)
         sample = distribution.getSample(size)
 
         ker_list = [ot.MaternModel([0.1], [1.0], 2.5)] * dimension
