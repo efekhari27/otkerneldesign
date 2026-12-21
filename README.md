@@ -29,7 +29,7 @@ Additionally, optimal weights for quadrature and validation designs are provided
 >>> import openturns as ot
 >>> import otkerneldesign as otkd
 >>> # Distribution definition
->>> distribution = ot.ComposedDistribution([ot.Normal(0.5, 0.1)] * 2)
+>>> distribution = ot.JointDistribution([ot.Normal(0.5, 0.1)] * 2)
 >>> dimension = distribution.getDimension()
 >>> # Kernel definition
 >>> ker_list = [ot.MaternModel([0.1], [1.0], 2.5)] * dimension

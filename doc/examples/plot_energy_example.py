@@ -16,7 +16,7 @@ from matplotlib import cm
 
 unifrom = ot.Uniform(0., 1.)
 dimension = 5
-distribution = ot.ComposedDistribution([unifrom] * dimension)
+distribution = ot.JointDistribution([unifrom] * dimension)
 
 # %%
 # Standard and tensorized kernel herding 

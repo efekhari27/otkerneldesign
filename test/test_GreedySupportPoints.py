@@ -12,7 +12,7 @@ class CheckGreedySupportPoints(unittest.TestCase):
     def test_GreedySupportPoints(self):
         size = 20
         dimension = 2
-        distribution = ot.ComposedDistribution([ot.Uniform(0.0, 1.0)] * dimension)
+        distribution = ot.JointDistribution([ot.Uniform(0.0, 1.0)] * dimension)
 
         sp = otkd.GreedySupportPoints(
             candidate_set_size=2 ** 12,

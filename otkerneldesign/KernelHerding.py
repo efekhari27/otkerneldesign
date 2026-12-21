@@ -7,6 +7,7 @@ Copyright (C) EDF 2022
 """
 import numpy as np
 import openturns as ot
+from scipy.spatial import cKDTree
 from scipy.special import erfc
 from copy import deepcopy
 import matplotlib.pyplot as plt
@@ -42,7 +43,7 @@ class KernelHerding:
     --------
     >>> import openturns as ot
     >>> import otkerneldesign as otkd
-    >>> distribution = ot.ComposedDistribution([ot.Normal(0.5, 0.1)] * 2)
+    >>> distribution = ot.JointDistribution([ot.Normal(0.5, 0.1)] * 2)
     >>> dimension = distribution.getDimension()
     >>> # Kernel definition
     >>> ker_list = [ot.MaternModel([0.1], [1.0], 2.5)] * dimension
@@ -152,7 +153,7 @@ class KernelHerding:
         elif distribution.getClassName() == "Uniform":
             if distribution == ot.Uniform(0.0, 1.0):
                 self._analytical = ["uniform"]
-        elif distribution.getClassName() == "ComposedDistribution":
+        elif distribution.getClassName() == "JointDistribution" and distribution.hasIndependentCopula():
             dist_list = distribution.getDistributionCollection()
             dist_strings = ["unknown"] * len(dist_list)
             is_legit = [False] * len(dist_list)
@@ -489,28 +490,41 @@ class KernelHerding:
         plt.close()
         return fig, plot_data
 
-    def get_indices(self, sample):
+    def get_indices(self, sample, tol=1e-10):
         """
         When provided a subsample of the candidate set, returns the indices of its points in the candidate set.
+
+        Points are matched up to a tolerance, so that a point slightly modified by a float conversion is still recognized.
 
         Parameters
         ----------
         sample : 2-d list of float
             A subsample of the candidate set.
+        tol : float, optional
+            Matching tolerance, relative to the largest range of the candidate set along a coordinate (default is 1e-10).
 
         Returns
         -------
         indices : list of int
             Indices of the points of the sample within the candidate set.
+
+        Raises
+        ------
+        ValueError
+            If the sample is not 2-d, if a point has no match in the candidate set,
+            or if a point matches several candidates (duplicates in the candidate set).
         """
         sample = np.array(sample)
         if len(sample.shape) != 2:
             raise ValueError("Not a sample: shape is {} instead of 2.".format(len(sample.shape)))
-        candidate_array = np.array(self._candidate_set) # convert to numpy array so np.where works
+        candidate_array = np.array(self._candidate_set)
+        span = np.ptp(candidate_array, axis=0).max() or 1.0
+        matches = cKDTree(candidate_array).query_ball_point(sample, r=tol * span)
         indices = []
-        for sample_index, pt in enumerate(sample):
-            index = np.where((candidate_array==pt).prod(axis=1))[0]
-            if len(index) != 1:
+        for sample_index, (pt, found) in enumerate(zip(sample, matches)):
+            if len(found) == 0:
                 raise ValueError("The point {}, with index {} in the sample, is not in the candidate set.".format(pt, sample_index))
-            indices.extend(index)
+            if len(found) > 1:
+                raise ValueError("The point {}, with index {} in the sample, matches {} candidates: the candidate set contains duplicates.".format(pt, sample_index, len(found)))
+            indices.append(found[0])
         return indices
