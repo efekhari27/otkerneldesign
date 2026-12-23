@@ -11,7 +11,7 @@ from copy import deepcopy
 import matplotlib.pyplot as plt
 
 class KernelHerdingTensorized:
-    """
+    r"""
     Incrementally select new design points with tensorized kernel herding. 
     The main difference with the :class:`~otkerneldesign.KernelHerding` class
     is contained in the :meth:`compute_target_potential` method.
@@ -43,7 +43,7 @@ class KernelHerdingTensorized:
     is_greedy : Boolean 
         Set to False by default, then the criterion is the difference between the current and target potential. 
         When set to True, the MMD minimization is strictly greedy. In practice, the two criteria are very close, 
-        only for the greedy one the current potential is multiplied by :math:`(\\frac{m}{m+1})`.
+        only for the greedy one the current potential is multiplied by :math:`(\frac{m}{m+1})`.
 
     Examples
     --------
@@ -159,25 +159,25 @@ class KernelHerdingTensorized:
                 self._tensorized = True
 
     def compute_target_potential(self):
-        """
-        Compute the potential of the target probability measure :math:`\\mu`. 
+        r"""
+        Compute the potential of the target probability measure :math:`\mu`. 
         In the case of independent input variables, this implementation is 
         more efficient that the one offered by the :class:`~otkerneldesign.KernelHerding` class.
 
-        Let :math:`\\cX` be a cross product of 
-        one-dimensional sets :math:`\\cX_{[i]}`, :math:`\\cX=\\cX_{[1]}\\times\\cdots\\times\\cX_{[d]}`, 
-        and let the measure :math:`\\mu` be the product of its marginals :math:`\\mu_{[i]}` on the :math:`\\cX_{[i]}`.  
+        Let :math:`\cX` be a cross product of 
+        one-dimensional sets :math:`\cX_{[i]}`, :math:`\cX=\cX_{[1]}\times\cdots\times\cX_{[d]}`, 
+        and let the measure :math:`\mu` be the product of its marginals :math:`\mu_{[i]}` on the :math:`\cX_{[i]}`.  
         When the kernel :math:`k` is the product of one-dimensional kernels :math:`k_{[i]}`,
-        then for all :math:`\\vect{x}=(x_1,\\ldots,x_d)\\in\\cX`,
-        the potential :math:`P_{k,\\mu}(\\vect{x})` can be expressed as
+        then for all :math:`\vect{x}=(x_1,\ldots,x_d)\in\cX`,
+        the potential :math:`P_{k,\mu}(\vect{x})` can be expressed as
         
         .. math::
-            P_{k,\\mu}(\\vect{x}) := \\int_\\cX k(\\vect{x}, \\vect{x}') d \\mu(\\vect{x}')
-            = \\prod_{i=1}^d \\int_{\\cX_{[i]}} k_{[i]}(x_i, x_i') d \\mu_{[i]}(x_i')
-            = \\prod_{i=1}^d P_{k_{[i]},\\mu_{[i]}}(x_i),
+            P_{k,\mu}(\vect{x}) := \int_\cX k(\vect{x}, \vect{x}') d \mu(\vect{x}')
+            = \prod_{i=1}^d \int_{\cX_{[i]}} k_{[i]}(x_i, x_i') d \mu_{[i]}(x_i')
+            = \prod_{i=1}^d P_{k_{[i]},\mu_{[i]}}(x_i),
         
-        where for each :math:`i\\in\\{1,\\ldots,d\\}`, :math:`P_{k_{[i]},\\mu_{[i]}}`
-        is the one-dimensional potential with respect to the distribution :math:`\\mu_{[i]}`
+        where for each :math:`i\in\{1,\ldots,d\}`, :math:`P_{k_{[i]},\mu_{[i]}}`
+        is the one-dimensional potential with respect to the distribution :math:`\mu_{[i]}`
         and the kernel :math:`k_{[i]}`.
 
         This method exploits this property by computing the potential as a product 
@@ -186,10 +186,10 @@ class KernelHerdingTensorized:
         Returns
         -------
         potential : numpy.array
-                    Potential of the measure :math:`\\mu` computed as
+                    Potential of the measure :math:`\mu` computed as
         
         .. math::
-            P_{k,\\mu}(\\vect{x}) = \\prod_{i=1}^d P_{k_{[i]},\\mu_{[i]}}(x_i).
+            P_{k,\mu}(\vect{x}) = \prod_{i=1}^d P_{k_{[i]},\mu_{[i]}}(x_i).
 
         """
         if self._tensorized is None:
@@ -242,28 +242,28 @@ class KernelHerdingTensorized:
         return potential_function(self._candidate_set).asPoint()
 
     def compute_target_energy(self):
-        """
-        Compute the energy of the target probability measure :math:`\\mu`.
+        r"""
+        Compute the energy of the target probability measure :math:`\mu`.
 
         Returns
         -------
         potential : float
-                    Energy of the measure :math:`\\mu` defined by
+                    Energy of the measure :math:`\mu` defined by
         
         .. math::
-            E_{\\mu} := \\int \\int k(\\vect{x}, \\vect{x}') d \\mu(\\vect{x}) d \\mu(\\vect{x}').
+            E_{\mu} := \int \int k(\vect{x}, \vect{x}') d \mu(\vect{x}) d \mu(\vect{x}').
 
         """
         target_energy = np.mean(self._target_potential)
         return target_energy
 
     def compute_current_potential(self, design_indices):
-        """
+        r"""
         Compute the potential of the discrete measure (a.k.a, kernel mean embedding) defined by the design :math:`\mat{X}_n`.
-        Considering the discrete measure :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`, its potential is defined as 
+        Considering the discrete measure :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`, its potential is defined as 
         
         .. math::
-            P_{\\zeta_n}(x) = \\frac{1}{n} \\sum_{i=1}^{n} k(\\vect{x}, \\vect{x}^{(i)}).
+            P_{\zeta_n}(x) = \frac{1}{n} \sum_{i=1}^{n} k(\vect{x}, \vect{x}^{(i)}).
 
         Parameters
         ----------
@@ -282,12 +282,12 @@ class KernelHerdingTensorized:
         return covmatrix_design_indices_rows.mean(axis=0)
 
     def compute_current_energy(self, design_indices):
-        """
+        r"""
         Compute the energy of the discrete measure defined by the design :math:`\mat{X}_n`.
-        Considering the discrete measure :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`, its energy is defined as 
+        Considering the discrete measure :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`, its energy is defined as 
         
         .. math::
-            E_{\\zeta_n} := \\frac{1}{n^2} \\sum_{i=1}^{n} \\sum_{j=1}^{n} k(\\vect{x}^{(i)}, \\vect{x}^{(j)}).
+            E_{\zeta_n} := \frac{1}{n^2} \sum_{i=1}^{n} \sum_{j=1}^{n} k(\vect{x}^{(i)}, \vect{x}^{(j)}).
 
         Parameters
         ----------
@@ -305,8 +305,8 @@ class KernelHerdingTensorized:
         return current_energy
 
     def compute_mmd(self, design_indices):
-        """
-        Compute Maximum Mean Discrepancy between :math:`\\mu` and :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`.
+        r"""
+        Compute Maximum Mean Discrepancy between :math:`\mu` and :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`.
 
         Parameters
         ----------

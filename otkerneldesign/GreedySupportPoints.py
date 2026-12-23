@@ -158,49 +158,49 @@ class GreedySupportPoints:
         return distances
 
     def compute_target_potential(self):
-        """
-        Compute the potential of the target probability measure :math:`\\mu`.
+        r"""
+        Compute the potential of the target probability measure :math:`\mu`.
 
         Returns
         -------
         potential : numpy.array
-                    Potential of the measure :math:`\\mu` computed over the N-sized
+                    Potential of the measure :math:`\mu` computed over the N-sized
                     candidate set and defined for the characteristic energy-distance
                     kernel of Székely and Rizzo by
 
         .. math::
-            P_{\\mu}(x) := \\int k(x, x') d \\mu(x')
-                         = \\frac{1}{N} \\sum_{k=1}^N \\|\\vect{x}-\\vect{x}'^{(k)}\\|.
+            P_{\mu}(x) := \int k(x, x') d \mu(x')
+                         = \frac{1}{N} \sum_{k=1}^N \|\vect{x}-\vect{x}'^{(k)}\|.
         """
         potentials = self.distances.mean(axis=0)
         return potentials
 
     def compute_target_energy(self):
-        """
-        Compute the energy of the target probability measure :math:`\\mu`.
+        r"""
+        Compute the energy of the target probability measure :math:`\mu`.
 
         Returns
         -------
         potential : float
-                    Energy of the measure :math:`\\mu` defined by
+                    Energy of the measure :math:`\mu` defined by
 
         .. math::
-            E_{\\mu} := \\int \\int k(\\vect{x}, \\vect{x}') d \\mu(\\vect{x}) d \\mu(\\vect{x}').
+            E_{\mu} := \int \int k(\vect{x}, \vect{x}') d \mu(\vect{x}) d \mu(\vect{x}').
 
         """
         target_energy = self._target_potential.mean()
         return target_energy
 
     def compute_current_potential(self, design_indices):
-        """
+        r"""
         Compute the potential of the discrete measure (a.k.a, kernel mean embedding)
-        defined by the design :math:`\\vect{X}_n`. Considering the discrete measure
-        :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`,
+        defined by the design :math:`\vect{X}_n`. Considering the discrete measure
+        :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`,
         its potential is defined for the characteristic energy-distance kernel of Székely and Rizzo
 
         .. math::
-            P_{\\zeta_n}(x) = \\frac{1}{n} \\sum_{i=1}^{n} k(\\vect{x}, \\vect{x}^{(i)})
-                            = \\frac{1}{n} \\sum_{i=1}^{n} \\|\\vect{x}-\\vect{x}^{(i)}\\|.
+            P_{\zeta_n}(x) = \frac{1}{n} \sum_{i=1}^{n} k(\vect{x}, \vect{x}^{(i)})
+                            = \frac{1}{n} \sum_{i=1}^{n} \|\vect{x}-\vect{x}^{(i)}\|.
 
         Parameters
         ----------
@@ -222,12 +222,12 @@ class GreedySupportPoints:
         return current_potential
 
     def compute_current_energy(self, design_indices):
-        """
+        r"""
         Compute the energy of the discrete measure defined by the design :math:`\mat{X}_n`.
-        Considering the discrete measure :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`, its energy is defined as
+        Considering the discrete measure :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`, its energy is defined as
 
         .. math::
-            E_{\\zeta_n} := \\frac{1}{n^2} \\sum_{i=1}^{n} \\sum_{j=1}^{n} k(\\vect{x}^{(i)}, \\vect{x}^{(j)}).
+            E_{\zeta_n} := \frac{1}{n^2} \sum_{i=1}^{n} \sum_{j=1}^{n} k(\vect{x}^{(i)}, \vect{x}^{(j)}).
 
         Parameters
         ----------
