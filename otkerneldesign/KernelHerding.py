@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 
 
 class KernelHerding:
-    """
+    r"""
     Incrementally select new design points with kernel herding.
 
     Parameters
@@ -37,7 +37,7 @@ class KernelHerding:
     is_greedy : Boolean 
         Set to False by default, then the criterion is the difference between the current and target potential. 
         When set to True, the MMD minimization is strictly greedy. In practice, the two criteria are very close, 
-        only for the greedy one the current potential is multiplied by :math:`(\\frac{m}{m+1})`.
+        only for the greedy one the current potential is multiplied by :math:`(\frac{m}{m+1})`.
 
     Examples
     --------
@@ -191,16 +191,16 @@ class KernelHerding:
         return term + expon * factor_erfc * (quad + lin + cons)
 
     def compute_target_potential(self):
-        """
-        Compute the potential of the target probability measure :math:`\\mu`.
+        r"""
+        Compute the potential of the target probability measure :math:`\mu`.
 
         Returns
         -------
         potential : numpy.array
-                    Potential of the measure :math:`\\mu` defined by
+                    Potential of the measure :math:`\mu` defined by
         
         .. math::
-            P_{\\mu}(\\vect{x}) := \\int k(\\vect{x}, \\vect{x}') d \\mu(\\vect{x}').
+            P_{\mu}(\vect{x}) := \int k(\vect{x}, \vect{x}') d \mu(\vect{x}').
 
         """
         if self._analytical is None:
@@ -251,28 +251,28 @@ class KernelHerding:
         return potential
 
     def compute_target_energy(self):
-        """
-        Compute the energy of the target probability measure :math:`\\mu`.
+        r"""
+        Compute the energy of the target probability measure :math:`\mu`.
 
         Returns
         -------
         potential : float
-                    Energy of the measure :math:`\\mu` defined by
+                    Energy of the measure :math:`\mu` defined by
         
         .. math::
-            E_{\\mu} := \\int \\int k(\\vect{x}, \\vect{x}') d \\mu(\\vect{x}) d \\mu(\\vect{x}').
+            E_{\mu} := \int \int k(\vect{x}, \vect{x}') d \mu(\vect{x}) d \mu(\vect{x}').
 
         """
         target_energy = self._target_potential.mean()
         return target_energy
 
     def compute_current_potential(self, design_indices):
-        """
+        r"""
         Compute the potential of the discrete measure (a.k.a, kernel mean embedding) defined by the design :math:`\mat{X}_n`.
-        Considering the discrete measure :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`, its potential is defined as 
+        Considering the discrete measure :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`, its potential is defined as 
         
         .. math::
-            P_{\\zeta_n}(\\vect{x}) := \\frac{1}{n} \\sum_{i=1}^{n} k(\\vect{x}, \\vect{x}^{(i)}).
+            P_{\zeta_n}(\vect{x}) := \frac{1}{n} \sum_{i=1}^{n} k(\vect{x}, \vect{x}^{(i)}).
 
         Parameters
         ----------
@@ -291,12 +291,12 @@ class KernelHerding:
         return covmatrix_design_indices_rows.mean(axis=0)
     
     def compute_current_energy(self, design_indices):
-        """
+        r"""
         Compute the energy of the discrete measure defined by the design :math:`\mat{X}_n`.
-        Considering the discrete measure :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`, its energy is defined as 
+        Considering the discrete measure :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`, its energy is defined as 
         
         .. math::
-            E_{\\zeta_n} := \\frac{1}{n^2} \\sum_{i=1}^{n} \\sum_{j=1}^{n} k(\\vect{x}^{(i)}, \\vect{x}^{(j)}).
+            E_{\zeta_n} := \frac{1}{n^2} \sum_{i=1}^{n} \sum_{j=1}^{n} k(\vect{x}^{(i)}, \vect{x}^{(j)}).
 
         Parameters
         ----------
@@ -314,8 +314,8 @@ class KernelHerding:
         return current_energy
 
     def compute_mmd(self, design_indices):
-        """
-        Compute Maximum Mean Discrepancy between :math:`\\mu` and :math:`\\zeta_n = \\frac{1}{n} \\sum_{i=1}^{n} \\delta(\\vect{x}^{(i)})`.
+        r"""
+        Compute Maximum Mean Discrepancy between :math:`\mu` and :math:`\zeta_n = \frac{1}{n} \sum_{i=1}^{n} \delta(\vect{x}^{(i)})`.
 
         Parameters
         ----------
@@ -335,7 +335,7 @@ class KernelHerding:
         return mmd
 
     def compute_criterion(self, design_indices):
-        """
+        r"""
         Compute the criterion on a design :math:`\mat{X}_n`. At any point of the candidate set, 
         this criterion is given by the difference between the target potential 
         and the potential of a discrete measure defined by the given design.
