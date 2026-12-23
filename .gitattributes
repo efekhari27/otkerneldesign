@@ -1,0 +1,4 @@
+# Single convention in the repository: LF. Checkout conversion (e.g. to CRLF
+# on Windows) is left to the user's Git configuration.
+* text=auto
+*.py text eol=lf
